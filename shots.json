@@ -1,0 +1,6 @@
+[
+  { "name": "1-cover.jpg", "query": "?shot=cover&lang=en" },
+  { "name": "2-flight.jpg", "query": "?shot=flight&lang=en" },
+  { "name": "3-map.jpg", "query": "?shot=map&lang=en" },
+  { "name": "4-finder.jpg", "query": "?shot=finder&lang=en" }
+]

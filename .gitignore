@@ -1,0 +1,7 @@
+/out/
+/output/
+/.playwright-cli/
+transcripts*.tar.gz
+.env
+.env.*
+*.log
