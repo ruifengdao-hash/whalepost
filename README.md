@@ -69,15 +69,19 @@ Hold **W** to move and **A / D** to keep turning as you travel. **S** turns you 
 
 ## 运行测试与构建
 
-在项目目录使用 Node.js 自带的测试工具和随项目提供的 make.fun 构建工具。以下为 PowerShell 示例。
+在项目目录用 Node.js 22.18 或以上版本运行。以下为 PowerShell 示例。
 
 ```powershell
-node --test tests/game.test.cjs
-$env:MAKEFUN_OUTPUT_DIR = "out/whalepost"
+$env:MAKEFUN_OUTPUT_DIR = "out"
 node main.ts
+node --test tests/game.test.cjs tests/entry.test.ts tests/review.test.ts
 ```
 
 构建目录包含可直接打开的 `game/`、四张截图和 `dossier.json`。评审工具按规则截取源码摘要，完整游戏文件独立保留。截图可以通过 [shots.json](shots.json) 中的查询参数在 1280 × 720、像素比 1 下复现。等待 `window.__shotReady` 后截图，预览模式不会读写个人存档。
+
+如需把游戏带到另一台电脑，构建完成后运行 `node review/portable.ts "../Whalepost.html"`。它把绘图代码、插画、样式和音乐装入一个文件。选择新文件名即可保留前一次导出。存档保存在浏览器本机，导出不包含个人照片。
+
+The [verification guide](REVIEW.md) covers the offline Chrome replay, the full seven-letter journey, the portable export and local validation of a previously recorded session. Building and playing use no third-party runtime packages.
 
 - [game/src/travel.js](game/src/travel.js) 和 [game/src/controls.js](game/src/controls.js) 管理按键计时、转向、滑翔、列车及追随镜头。
 - [game/src/island.js](game/src/island.js) 和 [game/src/atlas.js](game/src/atlas.js) 让地形、地图和步行路线共用地势与障碍数据。

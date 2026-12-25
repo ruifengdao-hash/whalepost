@@ -1,0 +1,4 @@
+# Preserve kit checksums and offline source bytes on Windows checkouts.
+* text=auto eol=lf
+*.jpg binary
+*.mp3 binary
